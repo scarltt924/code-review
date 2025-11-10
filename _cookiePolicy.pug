@@ -1,0 +1,180 @@
+.cookie-check
+  .cookie-main
+    .cookie-container 
+      .title-block
+        p.title Cookie 
+        p.text 關於本網站使用瀏覽器紀錄 Cookie 來提供您最好的使用體驗，我們使用的 Cookie 也包括了第三方 Cookie 。<br>相關資訊請訪問我們的隱私權與 Cookie 政策。如果您選擇繼續瀏覽或關閉這個提示，便表示您已接受我們的網站使用條款。
+      .button-group
+        .cookie-btn.close Reject 我拒絕
+        .cookie-btn.agree OK 我接受
+        .cookie-setting 
+          span Cookie 偏好設定
+          .icon 
+            i.icon-arrow
+
+.cookie-settingBlock.active
+  .setting-main(step-active="1")
+    .setting-container.show.active(data-step="1") 
+      .title-block
+        .title 您的 Cookie 偏好設定
+        .text 我們使用不同類型的 Cookies 來優化您在我們的網站上的體驗，點擊下面類別以了解其目的與更多訊息。<br>您可以選擇允許的 Cookies 類型，也可以隨時更改您的偏好設定。<br>提醒您，停用 Cookies 可能會影響您在網站上的體驗，您可以瀏覽我們的隱私權政策，進一步了解我們如何使用 Cookie。
+      .content-block
+        // JS append 結構
+      .button-group
+        .cookie-btn.open 啟用所有 Cookie
+        .cookie-btn.save SAVE 儲存本次變更
+    .setting-container(data-step="2")
+      .back(onclick="document.body.fesd.cookieChangePage(false)")
+        .icon 
+          i.icon-arrow
+        span BACK
+      .top-block
+        // JS append 結構
+      .content-block
+        // JS append 結構
+
+
+//- 備份
+//- .cookie-settingBlock.active
+//-   .setting-main(step-active="1")
+//-     .setting-container.show.active(data-step="1") 
+//-       .title-block
+//-         .title 您的 Cookie 偏好設定
+//-         .text 我們使用不同類型的 Cookies 來優化您在我們的網站上的體驗，點擊下面類別以了解其目的與更多訊息。<br>您可以選擇允許的 Cookies 類型，也可以隨時更改您的偏好設定。<br>提醒您，停用 Cookies 可能會影響您在網站上的體驗，您可以瀏覽我們的隱私權政策，進一步了解我們如何使用 Cookie。
+//-       .content-block
+//-         .item 
+//-           .left
+//-             .checkbox.disabled
+//-               .input-wrap
+//-                 input(type="checkbox" id="s1-check-01" checked)
+//-                 .fake-checkbox
+//-                   i.icon-check
+//-               label(for="s1-check-01")
+//-                 span 必要
+//-             .text 這些 Cookies 對於支持核心網站功能（例如提供安全登錄）至關重要。
+//-           .right 
+//-             .switch-box.disabled
+//-               input(type="checkbox" hidden="hidden" id="s1-switch-01" checked)
+//-               label.switch(for="s1-switch-01")
+//-             .icon(onclick="document.body.fesd.cookieChangePage()")
+//-               i.icon-arrow
+//-         .item 
+//-           .left
+//-             .checkbox
+//-               .input-wrap
+//-                 input(type="checkbox" id="check-02")
+//-                 .fake-checkbox
+//-                   i.icon-check
+//-               label(for="check-02")
+//-                 span 分析與自訂
+//-             .desc
+//-               .text 這些 Cookies 分析網站優化的使用情況。
+//-               .notice 
+//-                 .icon 
+//-                   i.icon-notice 
+//-                 span 我們將無法分析您的網站使用情況，以提供自定義內容
+//-           .right 
+//-             .switch-box
+//-               input(type="checkbox" hidden="hidden" id="switch-02")
+//-               label.switch(for="switch-02")
+//-             .icon(onclick="document.body.fesd.cookieChangePage()")
+//-               i.icon-arrow
+//-         .item 
+//-           .left
+//-             .checkbox
+//-               .input-wrap
+//-                 input(type="checkbox" id="check-03")
+//-                 .fake-checkbox
+//-                   i.icon-check
+//-               label(for="check-03")
+//-                 span 性能與功能
+//-             .text 這些 Cookies 有助於測量和分析，以改善瀏覽體驗
+//-           .right 
+//-             .switch-box
+//-               input(type="checkbox" hidden="hidden" id="switch-03")
+//-               label.switch(for="switch-03")
+//-             .icon(onclick="document.body.fesd.cookieChangePage()")
+//-               i.icon-arrow
+//-         .item 
+//-           .left
+//-             .checkbox
+//-               .input-wrap
+//-                 input(type="checkbox" id="check-04")
+//-                 .fake-checkbox
+//-                   i.icon-check
+//-               label(for="check-04")
+//-                 span 廣告
+//-             .text 這些 Cookies 有助於提供與您相關的廣告內容
+//-           .right 
+//-             .switch-box
+//-               input(type="checkbox" hidden="hidden" id="switch-04")
+//-               label.switch(for="switch-04")
+//-             .icon(onclick="document.body.fesd.cookieChangePage()")
+//-               i.icon-arrow
+//-       .button-group
+//-         .cookie-btn.open 啟用所有 Cookie
+//-         .cookie-btn.save SAVE 儲存本次變更
+
+//-     .setting-container(data-step="2")
+//-       .back(onclick="document.body.fesd.cookieChangePage(false)")
+//-         .icon 
+//-           i.icon-arrow
+//-         span BACK
+//-       .top-block
+//-         .box
+//-           .left
+//-             .checkbox.disabled
+//-               .input-wrap
+//-                 input(type="checkbox" id="s2-check-01" checked)
+//-                 .fake-checkbox
+//-                   i.icon-check
+//-               label(for="s2-check-01")
+//-                 span 必要
+//-           .right 
+//-             .switch-box.disabled
+//-               input(type="checkbox" hidden="hidden" id="s2-switch-01" checked)
+//-               label.switch(for="s2-switch-01")
+//-         .desc 
+//-           .text 這些 Cookies 分析網站優化的使用情況。
+//-           .notice 
+//-             .icon 
+//-               i.icon-notice 
+//-             span 我們將無法分析您的網站使用情況，以提供自定義內容
+//-       .content-block
+//-         .item 
+//-           .list 
+//-             .main 第一方 Cookie 提供商
+//-             .text 第一方 cookies 由用戶訪問的網站（即主機域名）設置。網站通常使用第一方 cookies 用於跟踪訪客在網站上的行為並個性化他們在網站上的瀏覽體驗以及個性化他們的瀏覽體驗。
+//-           .list 
+//-             .title PHPSESSID
+//-             .text php用來辨識用戶的session id
+//-           .list 
+//-             .title XSRF-TOKEN
+//-             .text 網站防止 CSRF（Cross-Site Request Forgery，跨站請求偽造）攻擊 的 token
+//-           .list 
+//-             .title web_session
+//-             .text 網站用來辨識用戶的session id
+//-         .item 
+//-           .list 
+//-             .main 第三方 Cookie 提供商
+//-             .text 第三方 cookies 是由其他第三方實體放置在網站上，而不是網站本身，即使用者在地址欄中看到的網域以外的域名。第三方 cookies 通常跟踪訪客在網站之間的行為，通常用於針對性廣告目的。
+//-           .list.collapseItem.open(data-collapse)
+//-             .title.collapseTitle(data-collapse-click)
+//-               .icon 
+//-                 i.icon-arrow
+//-               span Youtube
+//-             .text https://www.youtube.com/
+//-             .list-detail.collapseBox(data-collapse-content)
+//-               .innerBox
+//-                 .content  
+//-                   .li
+//-                     .title YSC
+//-                     .text 用於追蹤影片播放會話（Session cookie），不含個資但可識別單次觀看。
+//-                     .flex 
+//-                       .text.bold 時間 / 類型
+//-                       .text session
+//-                   .li
+//-                     .title __Secure-YNID
+//-                     .flex 
+//-                       .text.bold 時間 / 類型
+//-                       .text 6 個月
