@@ -5,10 +5,8 @@ import {
   methods
 } from "@/commons"
 
-const cookieSetting = {}
-
 // 簡易版 cookie 設定
-cookieSetting.cookiePolicy = () => {
+export const cookiePolicy = () => {
   const $cookiePolicy = $(".cookie-check"); 
   if (!$cookiePolicy.length) return;
   
@@ -47,6 +45,8 @@ cookieSetting.cookiePolicy = () => {
 };
 
 // 進階版 cookie 設定
+const cookieSetting = {}
+
 // 產資料結構
 cookieSetting.dataAppend = () => {
   const $block = $(".cookie-settingBlock")
@@ -63,7 +63,7 @@ cookieSetting.dataAppend = () => {
         <div class="left">
           <div class="checkbox ${opt.disabled ? " disabled" : ""}">
             <div class="input-wrap">
-              <input type="checkbox" id="s1-check-${i}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
+              <input type="checkbox" id="s1-check-${i}" ${opt.disabled ? "checked" : ""} data-name="${opt.key}">
               <div class="fake-checkbox"><i class="icon-check"></i></div>
             </div>
             <label for="s1-check-${i}"><span>${opt.title}</span></label>
@@ -79,7 +79,7 @@ cookieSetting.dataAppend = () => {
         </div>
         <div class="right">
           <div class="switch-box ${opt.disabled ? " disabled" : ""}">
-            <input type="checkbox" hidden id="s1-switch-${i}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
+            <input type="checkbox" hidden id="s1-switch-${i}" ${opt.disabled ? "checked" : ""} data-name="${opt.key}">
             <label class="switch" for="s1-switch-${i}"></label>
           </div>
           <div class="icon" data-open><i class="icon-arrow"></i></div>
@@ -91,8 +91,8 @@ cookieSetting.dataAppend = () => {
 
   // step2：點擊打開
   $("[data-open]").on("click", function () {
-    const key = $(this).closest(".item").data("index")
-    const opt = data.options[i]
+    const $index = $(this).closest(".item").data("index")
+    const opt = data.options[$index]
     const items = opt.data?.items || []
 
     // 上方內容
@@ -101,16 +101,16 @@ cookieSetting.dataAppend = () => {
         <div class="left">
           <div class="checkbox ${opt.disabled ? " disabled" : ""}">
             <div class="input-wrap">
-              <input type="checkbox" id="s2-check-${key}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
+              <input type="checkbox" id="s2-check-${$index}" ${opt.disabled ? "checked" : ""} data-name="${opt.key}">
               <div class="fake-checkbox"><i class="icon-check"></i></div>
             </div>
-            <label for="s2-check-${key}"><span>${opt.title}</span></label>
+            <label for="s2-check-${$index}"><span>${opt.title}</span></label>
           </div>
         </div>
         <div class="right">
           <div class="switch-box ${opt.disabled ? " disabled" : ""}">
-            <input type="checkbox" hidden id="s2-switch-${key}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
-            <label class="switch" for="s2-switch-${key}"></label>
+            <input type="checkbox" hidden id="s2-switch-${$index}" ${opt.disabled ? "checked" : ""} data-name="${opt.key}">
+            <label class="switch" for="s2-switch-${$index}"></label>
           </div>
         </div>
       </div>
@@ -256,12 +256,6 @@ toBackend({
   cookieChangePage: (el) => cookieSetting.changePage(el)
 });
 
-cookieSetting.init = () => {
-  cookieSetting.cookiePolicy();
-  cookieSetting.dataAppend();
-}
-
 $(async () => {
-  cookieSetting.init();
-  // cookieSetting.cookie();
+  cookieSetting.dataAppend();
 });
