@@ -5,7 +5,10 @@ import {
   methods
 } from "@/commons"
 
-export const cookiePolicy = () => {
+const cookieSetting = {}
+
+// 簡易版 cookie 設定
+cookieSetting.cookiePolicy = () => {
   const $cookiePolicy = $(".cookie-check"); 
   if (!$cookiePolicy.length) return;
   
@@ -43,7 +46,8 @@ export const cookiePolicy = () => {
   clickEvent();
 };
 
-export const cookieSetting = {}
+// 進階版 cookie 設定
+// 產資料結構
 cookieSetting.dataAppend = () => {
   const $block = $(".cookie-settingBlock")
   if (!$block.length) return
@@ -86,8 +90,8 @@ cookieSetting.dataAppend = () => {
   $step1.find(".content-block").html(htmlStep1)
 
   // step2：點擊打開
-  $(document).on("click", "[data-open]", function () {
-    const i = $(this).closest(".item").data("index")
+  $("[data-open]").on("click", function () {
+    const key = $(this).closest(".item").data("index")
     const opt = data.options[i]
     const items = opt.data?.items || []
 
@@ -97,32 +101,30 @@ cookieSetting.dataAppend = () => {
         <div class="left">
           <div class="checkbox ${opt.disabled ? " disabled" : ""}">
             <div class="input-wrap">
-              <input type="checkbox" id="s2-check-${i}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
+              <input type="checkbox" id="s2-check-${key}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
               <div class="fake-checkbox"><i class="icon-check"></i></div>
             </div>
-            <label for="s2-check-${i}"><span>${opt.title}</span></label>
+            <label for="s2-check-${key}"><span>${opt.title}</span></label>
           </div>
         </div>
         <div class="right">
           <div class="switch-box ${opt.disabled ? " disabled" : ""}">
-            <input type="checkbox" hidden id="s2-switch-${i}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
-            <label class="switch" for="s2-switch-${i}"></label>
+            <input type="checkbox" hidden id="s2-switch-${key}" ${opt.disabled ? "checked" : ""} ${opt.disabled ? "disabled" : ""} data-name="${opt.key}">
+            <label class="switch" for="s2-switch-${key}"></label>
           </div>
         </div>
       </div>
       <div class="desc">
         <div class="text">${opt.text || ""}</div>
-        ${opt.notice ? `
-          <div class="notice"><div class="icon"><i class="icon-notice"></i></div><span>${opt.notice}</span></div>
-        ` : ""}
+        ${opt.notice ? `<div class="notice"><div class="icon"><i class="icon-notice"></i></div><span>${opt.notice}</span></div> ` : ""}
       </div>
     `
     // 下方內容
-    const htmlStep2bottom = items.length > 0 ? items.map(it => `
+    const htmlStep2bottom = items.length > 0 ? items.map(i => `
       <div class="item">
-        <div class="list"><div class="main">${it.main}</div><div class="text">${it.text}</div></div>
+        <div class="list"><div class="main">${i.main}</div><div class="text">${i.text}</div></div>
         ${
-          (it.list || []).map(li =>
+          (i.list || []).map(li =>
             (li.detail && li.detail.length)
               ? `
                 <div class="list collapseItem" data-collapse>
@@ -249,9 +251,17 @@ cookieSetting.cookie = (el) => {
   const value = raw ? JSON.parse(raw) : null
 }
 
+// 傳全域
 toBackend({
   cookieChangePage: (el) => cookieSetting.changePage(el)
 });
 
-cookieSetting.dataAppend();
-// cookieSetting.cookie();
+cookieSetting.init = () => {
+  cookieSetting.cookiePolicy();
+  cookieSetting.dataAppend();
+}
+
+$(async () => {
+  cookieSetting.init();
+  // cookieSetting.cookie();
+});
